@@ -18,16 +18,9 @@
 </form>
 
 <div class="card max-w-2xl">
-    <h2 class="mb-2 font-semibold">Tabel konversi nilai huruf (PNL)</h2>
-    <table class="w-full">
-        <thead><tr><th class="th">Huruf</th><th class="th">Bobot mutu</th><th class="th">Rentang</th><th class="th">Sebutan</th></tr></thead>
-        <tbody>
-        @php $a = (float) ($nilai['batas_nilai_a'] ?? 80); @endphp
-        @foreach ([['A', '4,0', fmt($a, 0).' – 100', 'Istimewa / Sangat Baik'], ['AB', '3,5', '75 – '.fmt($a - 1, 0), 'Baik Sekali'], ['B', '3,0', '70 – 74', 'Baik'], ['BC', '2,5', '66 – 69', 'Cukup Baik'], ['C', '2,0', '60 – 65', 'Cukup'], ['D', '1,0', '40 – 59', 'Kurang'], ['E', '0,0', '0 – 39', 'Gagal (Wajib Mengulang)']] as $r)
-            <tr><td class="td font-semibold">{{ $r[0] }}</td><td class="td">{{ $r[1] }}</td><td class="td">{{ $r[2] }}</td><td class="td">{{ $r[3] }}</td></tr>
-        @endforeach
-        </tbody>
-    </table>
+    <h2 class="mb-2 font-semibold">Tabel konversi & bobot nilai (PNL)</h2>
+    @include('partials.skala')
+    <p class="mt-2 text-xs text-slate-500">Tabel ini tetap mengikuti ketentuan PNL dan dipakai di seluruh hasil dan laporan.</p>
 </div>
 
 <form method="POST" action="{{ route('pengaturan.hitung') }}" class="card max-w-2xl flex items-center justify-between gap-3">

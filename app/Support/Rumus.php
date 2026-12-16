@@ -44,23 +44,26 @@ class Rumus
         return $jv > 0 ? $jk / $jv * 100 : null;
     }
 
+    /** Tabel Konversi & Bobot Nilai PNL: [batas bawah, huruf, bobot mutu, sebutan, rentang]. */
+    public const SKALA = [
+        [80, 'A', 4.0, 'Istimewa / Sangat Baik', '80 – 100'],
+        [75, 'AB', 3.5, 'Baik Sekali', '75 – 79'],
+        [70, 'B', 3.0, 'Baik', '70 – 74'],
+        [66, 'BC', 2.5, 'Cukup Baik', '66 – 69'],
+        [60, 'C', 2.0, 'Cukup', '60 – 65'],
+        [40, 'D', 1.0, 'Kurang', '40 – 59'],
+        [0, 'E', 0.0, 'Gagal (Wajib Mengulang)', '0 – 39'],
+    ];
+
     /** @return array{0:string,1:float,2:string} huruf, bobot mutu, sebutan */
-    public static function huruf(?float $nilai, float $batasA = 80): array
+    public static function huruf(?float $nilai): array
     {
         if ($nilai === null) {
             return ['-', 0.0, '-'];
         }
-        $skala = [
-            [$batasA, 'A', 4.0, 'Istimewa / Sangat Baik'],
-            [75, 'AB', 3.5, 'Baik Sekali'],
-            [70, 'B', 3.0, 'Baik'],
-            [66, 'BC', 2.5, 'Cukup Baik'],
-            [60, 'C', 2.0, 'Cukup'],
-            [40, 'D', 1.0, 'Kurang'],
-        ];
-        foreach ($skala as [$min, $h, $mutu, $sebutan]) {
+        foreach (self::SKALA as [$min, $huruf, $mutu, $sebutan]) {
             if ($nilai >= $min) {
-                return [$h, $mutu, $sebutan];
+                return [$huruf, $mutu, $sebutan];
             }
         }
 

@@ -9,9 +9,14 @@ if (! function_exists('fmt')) {
 }
 
 if (! function_exists('huruf')) {
-    /** Nilai huruf sesuai Tabel Konversi PNL (batas A dari pengaturan). */
+    /** Huruf dan bobot mutu (Tabel Konversi PNL), contoh "AB / 3,5". */
     function huruf($nilai): string
     {
-        return $nilai === null ? '-' : \App\Services\Penilaian::huruf((float) $nilai)[0];
+        if ($nilai === null) {
+            return '-';
+        }
+        [$h, $mutu] = \App\Services\Penilaian::huruf((float) $nilai);
+
+        return $h.' / '.fmt($mutu, 1);
     }
 }

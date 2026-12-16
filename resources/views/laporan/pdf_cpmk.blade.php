@@ -27,5 +27,9 @@
             @foreach ($cpmk as $c)@php $r = $h->get($c->id); @endphp<td class="c">{{ $r ? fmt($r->nilai).' ('.huruf($r->nilai).')' : '-' }}</td>@endforeach</tr>
     @endforeach
 </table>
+<h2>Tabel konversi nilai</h2>
+<table style="width:auto"><tr><th>Huruf</th><th>Bobot mutu</th><th>Rentang</th><th>Sebutan</th></tr>
+@foreach (\App\Support\Rumus::SKALA as [$min, $h, $mutu, $sebutan, $rentang])<tr><td class="c">{{ $h }}</td><td class="c">{{ fmt($mutu, 1) }}</td><td class="c">{{ $rentang }}</td><td>{{ $sebutan }}</td></tr>@endforeach
+</table>
 <div class="ttd">Mengetahui,<br>Ketua Program Studi<br><br><br><br>(................................)</div>
 </body></html>

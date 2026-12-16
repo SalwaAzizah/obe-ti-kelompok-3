@@ -36,10 +36,10 @@ Manual: `copy .env.example .env` → `composer install` → `php artisan key:gen
 - Ketercapaian kelas: K = Jk ÷ Jv × 100%.
 - CPL mahasiswa: NCPL = Σ (N CPMK × bobot kontribusi). Bila baru sebagian CPMK bernilai, NCPL dinormalisasi pada bobot yang terisi (kolom "bobot terisi" menunjukkan kelengkapannya). Nilai CPMK terbaru (tahun akademik terakhir) yang dipakai.
 - Statistik CPL: rata-rata NCPL dan % mahasiswa yang mencapai target, dua angka terpisah.
-- Nilai huruf: Tabel Konversi PNL (A 80–100 … E 0–39). Batas A dapat diubah di Pengaturan.
+- Nilai huruf dan bobot mutu: Tabel Konversi & Bobot Nilai PNL (A 4,0 · AB 3,5 · B 3,0 · BC 2,5 · C 2,0 · D 1,0 · E 0,0; rentang 80/75/70/66/60/40/0). Tampil sebagai "AB / 3,5" di hasil dan laporan.
 
 ## Parameter awal (Pengaturan, hanya Admin)
-Batas nilai A 80, target CPMK 80, target CPL 80, target mahasiswa mencapai 70%. Mengubah parameter menghitung ulang seluruh capaian.
+Target CPMK 80, target CPL 80, target mahasiswa mencapai 70%. Mengubah parameter menghitung ulang seluruh capaian.
 
 ## Hak akses
 Admin Prodi: data master, pemetaan, bobot, pengaturan, riwayat. Dosen: CPMK, komponen, nilai (hanya kelas yang diampu). Kaprodi: hanya lihat hasil, laporan, riwayat.
@@ -49,3 +49,9 @@ Admin Prodi: data master, pemetaan, bobot, pengaturan, riwayat. Dosen: CPMK, kom
 
 ## Produksi
 Set `APP_ENV=production`, `APP_DEBUG=false`, arahkan root web server ke folder `public`, jalankan `php artisan config:cache route:cache`.
+
+## Data dummy yang bisa diisi sendiri (CSV)
+Folder `database/data/` berisi 12 berkas CSV contoh (2 mata kuliah, 6 mahasiswa, 2 dosen, nilai acak). Buka di Excel, ganti atau tambah baris, simpan tetap sebagai CSV (pemisah koma atau titik koma, keduanya dikenali). Jangan ubah nama kolom di baris pertama.
+Impor: `php artisan db:seed --class=ImporCsvSeeder`. Aman diulang; baris yang sama diperbarui, bukan digandakan. Baris yang rujukannya salah (misal NIM tidak ada) dilewati dan dilaporkan di layar.
+Urutan isi: dosen, mahasiswa, tahun_akademik, cpl, mata_kuliah, cpl_mata_kuliah, kelas, peserta, cpmk, cpmk_cpl, komponen, nilai. Akun dosen baru bersandi `password`.
+Kolom kelas selalu `mk_kode, tahun, semester, kelas`. Total bobot komponen per CPMK harus 100, total bobot cpmk_cpl per CPL harus 100.

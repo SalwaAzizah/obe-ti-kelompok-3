@@ -33,7 +33,6 @@ class DatabaseSeeder extends Seeder
         }
 
         $ket = [
-            'batas_nilai_a' => 'Nilai minimum huruf A (0–100).',
             'target_cpmk' => 'Mahasiswa dinyatakan mencapai CPMK bila nilai CPMK ≥ angka ini.',
             'target_cpl' => 'Mahasiswa dinyatakan mencapai CPL bila nilai CPL ≥ angka ini.',
             'target_mahasiswa_cpl' => 'CPMK/CPL kelas atau angkatan berstatus tercapai bila persentase mahasiswa yang mencapai ≥ angka ini.',

@@ -11,7 +11,6 @@ use Illuminate\Http\Request;
 class PengaturanController extends Controller
 {
     public const LABEL = [
-        'batas_nilai_a' => ['Batas nilai A', 'Nilai minimum huruf A (0–100).'],
         'target_cpmk' => ['Target ketercapaian CPMK', 'Mahasiswa dinyatakan mencapai CPMK bila nilai CPMK ≥ angka ini.'],
         'target_cpl' => ['Target ketercapaian CPL', 'Mahasiswa dinyatakan mencapai CPL bila nilai CPL ≥ angka ini.'],
         'target_mahasiswa_cpl' => ['Target mahasiswa mencapai (%)', 'CPMK/CPL kelas atau angkatan berstatus tercapai bila persentase mahasiswa yang mencapai ≥ angka ini.'],

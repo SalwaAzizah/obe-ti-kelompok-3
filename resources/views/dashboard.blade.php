@@ -17,7 +17,7 @@
 
 <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
     @foreach ($jumlah as $label => $n)
-        <div class="card"><div class="text-xs uppercase tracking-wide text-slate-500">{{ $label }}</div><div class="text-3xl font-bold text-indigo-700">{{ $n }}</div></div>
+        <div class="card transition duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-indigo-100"><div class="text-xs uppercase tracking-wide text-slate-500">{{ $label }}</div><div class="text-3xl font-bold text-indigo-700">{{ $n }}</div></div>
     @endforeach
 </div>
 
@@ -40,7 +40,7 @@
                 <span class="font-semibold">{{ $c->kode }}</span>
                 <span class="text-xl font-bold">{{ $p === null ? '–' : fmt($p, 0).'%' }}</span>
             </div>
-            <div class="my-2 h-2 rounded bg-slate-200"><div class="h-2 rounded {{ $p !== null && $p >= $target ? 'bg-emerald-500' : 'bg-amber-500' }}" style="width: {{ min(100, $p ?? 0) }}%"></div></div>
+            <div class="my-2 h-2 rounded-full bg-indigo-100"><div class="h-2 rounded-full transition-all duration-700 {{ $p !== null && $p >= $target ? 'bg-indigo-600' : 'bg-indigo-300' }}" style="width: {{ min(100, $p ?? 0) }}%"></div></div>
             @include('partials.status', ['ok' => $p === null ? null : $p >= $target])
             <div class="mt-1 text-xs text-slate-500">{{ $c->stat ? $c->stat->jml.' mahasiswa · rata-rata '.fmt($c->stat->rata) : 'Belum ada data nilai' }}</div>
         </a>
@@ -71,8 +71,8 @@
         data: {
             labels: label,
             datasets: [
-                { type: 'bar', label: '% mahasiswa mencapai', data: data, backgroundColor: data.map(v => v === null ? '#cbd5e1' : (v >= target ? '#10b981' : '#f59e0b')) },
-                { type: 'line', label: 'Target ' + target + '%', data: label.map(() => target), borderColor: '#4f46e5', borderDash: [6, 4], pointRadius: 0 },
+                { type: 'bar', label: '% mahasiswa mencapai', data: data, backgroundColor: data.map(v => v === null ? '#e1d3ec' : (v >= target ? '#81408d' : '#cbb3de')), borderRadius: 8 },
+                { type: 'line', label: 'Target ' + target + '%', data: label.map(() => target), borderColor: '#3d1d45', borderDash: [6, 4], pointRadius: 0 },
             ],
         },
         options: { maintainAspectRatio: false, scales: { y: { min: 0, max: 100, title: { display: true, text: '%' } } } },

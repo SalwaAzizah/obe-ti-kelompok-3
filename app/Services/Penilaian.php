@@ -16,7 +16,6 @@ use Illuminate\Support\Collection;
 class Penilaian
 {
     public const DEFAULT = [
-        'batas_nilai_a' => 80,
         'target_cpmk' => 80,
         'target_cpl' => 80,
         'target_mahasiswa_cpl' => 70,
@@ -39,10 +38,10 @@ class Penilaian
         self::$cache = [];
     }
 
-    /** Huruf mutu dengan batas A dari pengaturan. */
+    /** Huruf, bobot mutu, sebutan menurut Tabel Konversi PNL. */
     public static function huruf(?float $nilai): array
     {
-        return Rumus::huruf($nilai, self::param('batas_nilai_a'));
+        return Rumus::huruf($nilai);
     }
 
     /**

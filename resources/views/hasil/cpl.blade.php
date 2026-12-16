@@ -33,4 +33,5 @@
         </tbody>
     </table>
 </div>
+<details class="card"><summary class="cursor-pointer font-semibold">Tabel konversi nilai huruf & bobot mutu</summary><div class="mt-3">@include('partials.skala')</div></details>
 @endsection
